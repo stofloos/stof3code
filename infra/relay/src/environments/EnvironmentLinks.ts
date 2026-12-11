@@ -380,21 +380,19 @@ const make = Effect.gen(function* () {
           const row = rows[0];
           return row
             ? {
-                  environmentId: row.environmentId as RelayClientEnvironmentRecord["environmentId"],
-                  label:
-                    row.environmentLabel.trim().length > 0
-                      ? row.environmentLabel
-                      : row.environmentId,
-                  endpoint: {
-                    httpBaseUrl: row.endpointHttpBaseUrl,
-                    wsBaseUrl: row.endpointWsBaseUrl,
-                    providerKind:
-                      row.endpointProviderKind as RelayClientEnvironmentRecord["endpoint"]["providerKind"],
-                  },
-                  environmentPublicKey: row.environmentPublicKey,
-                  linkedAt: row.createdAt,
-                }
-              : null;
+                environmentId: row.environmentId as RelayClientEnvironmentRecord["environmentId"],
+                label:
+                  row.environmentLabel.trim().length > 0 ? row.environmentLabel : row.environmentId,
+                endpoint: {
+                  httpBaseUrl: row.endpointHttpBaseUrl,
+                  wsBaseUrl: row.endpointWsBaseUrl,
+                  providerKind:
+                    row.endpointProviderKind as RelayClientEnvironmentRecord["endpoint"]["providerKind"],
+                },
+                environmentPublicKey: row.environmentPublicKey,
+                linkedAt: row.createdAt,
+              }
+            : null;
         }),
       );
     }),

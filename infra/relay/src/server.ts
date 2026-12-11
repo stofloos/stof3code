@@ -1,6 +1,6 @@
 // Startup config/secret reads are synchronous by necessity (before the Effect runtime).
 // @effect-diagnostics-next-line nodeBuiltinImport:off
-import { existsSync, readFileSync } from "node:fs";
+import * as NodeFS from "node:fs";
 
 import * as BunHttpServer from "@effect/platform-bun/BunHttpServer";
 import { layer as BunServicesLayer } from "@effect/platform-bun/BunServices";
@@ -55,8 +55,8 @@ function readEnvOrSecret(name: string): string | undefined {
     return fromEnv;
   }
   const secretPath = `/run/secrets/${name}`;
-  if (existsSync(secretPath)) {
-    const value = readFileSync(secretPath, "utf8").trim();
+  if (NodeFS.existsSync(secretPath)) {
+    const value = NodeFS.readFileSync(secretPath, "utf8").trim();
     return value.length > 0 ? value : undefined;
   }
   return undefined;
@@ -156,10 +156,7 @@ const dpopPruneLayer = Layer.effectDiscard(
   ),
 );
 
-const MainLayer = Layer.mergeAll(
-  HttpRouter.serve(routesLayer),
-  dpopPruneLayer,
-).pipe(
+const MainLayer = Layer.mergeAll(HttpRouter.serve(routesLayer), dpopPruneLayer).pipe(
   Layer.provide(BunHttpServer.layer({ port, hostname })),
   Layer.provide(BunServicesLayer),
 );

@@ -23,14 +23,14 @@ Emits two EdDSA keypairs (single-line PEM):
 
 ## 2. Configuration (environment variables)
 
-| Variable | Required | Notes |
-| --- | --- | --- |
-| `RELAY_PUBLIC_ORIGIN` | yes | Public `https://` origin (through your ingress). No trailing slash. |
-| `DATABASE_PATH` | yes | SQLite file path. In the container: `/data/relay.db` (mounted volume). |
-| `PORT` | no | HTTP listen port (default `8787`). |
-| `RELAY_CLOUD_MINT_PRIVATE_KEY` / `_PUBLIC_KEY` | yes | From `gen-keys`. |
-| `RELAY_AUTH_SESSION_PRIVATE_KEY` / `_PUBLIC_KEY` | yes | From `gen-keys`. |
-| `RELAY_REGISTRATION_INVITE_CODE` | no | If set, required to register. Unset = open registration. |
+| Variable                                         | Required | Notes                                                                  |
+| ------------------------------------------------ | -------- | ---------------------------------------------------------------------- |
+| `RELAY_PUBLIC_ORIGIN`                            | yes      | Public `https://` origin (through your ingress). No trailing slash.    |
+| `DATABASE_PATH`                                  | yes      | SQLite file path. In the container: `/data/relay.db` (mounted volume). |
+| `PORT`                                           | no       | HTTP listen port (default `8787`).                                     |
+| `RELAY_CLOUD_MINT_PRIVATE_KEY` / `_PUBLIC_KEY`   | yes      | From `gen-keys`.                                                       |
+| `RELAY_AUTH_SESSION_PRIVATE_KEY` / `_PUBLIC_KEY` | yes      | From `gen-keys`.                                                       |
+| `RELAY_REGISTRATION_INVITE_CODE`                 | no       | If set, required to register. Unset = open registration.               |
 
 Docker Swarm secrets are read from `/run/secrets/<NAME>` when the matching env var
 is unset (handled in `src/server.ts`). `stack.yml` mounts each key as a secret

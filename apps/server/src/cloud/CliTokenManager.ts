@@ -94,7 +94,10 @@ function bytesToString(value: Uint8Array): string {
 
 // Reads relay credentials from the terminal (or T3CODE_RELAY_EMAIL/PASSWORD env vars
 // for non-interactive use). The password is masked when prompted interactively.
-async function readRelayCredentials(): Promise<{ readonly email: string; readonly password: string }> {
+async function readRelayCredentials(): Promise<{
+  readonly email: string;
+  readonly password: string;
+}> {
   const envEmail = process.env.T3CODE_RELAY_EMAIL?.trim();
   const envPassword = process.env.T3CODE_RELAY_PASSWORD;
   if (envEmail && envPassword) {

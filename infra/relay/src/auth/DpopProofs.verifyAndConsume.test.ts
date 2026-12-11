@@ -59,9 +59,7 @@ function makeDpopProof(input: {
   };
 }
 
-function layer(
-  insert: (values: DpopProofInsertValues) => ReadonlyArray<{ readonly jti: string }>,
-) {
+function layer(insert: (values: DpopProofInsertValues) => ReadonlyArray<{ readonly jti: string }>) {
   const fakeDb = {
     insert: (table: unknown) => {
       expect(table).toBe(relayDpopProofs);
