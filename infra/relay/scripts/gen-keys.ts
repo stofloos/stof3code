@@ -11,10 +11,10 @@
  *
  * Usage: `bun scripts/gen-keys.ts`
  */
-import { generateKeyPairSync } from "node:crypto";
+import * as NodeCrypto from "node:crypto";
 
 function makeEd25519Pair(): { readonly privateKey: string; readonly publicKey: string } {
-  const { privateKey, publicKey } = generateKeyPairSync("ed25519", {
+  const { privateKey, publicKey } = NodeCrypto.generateKeyPairSync("ed25519", {
     privateKeyEncoding: { type: "pkcs8", format: "pem" },
     publicKeyEncoding: { type: "spki", format: "pem" },
   });

@@ -10,8 +10,7 @@ export function normalizeSecureRelayUrl(value: string): string | null {
     // https everywhere; http is allowed only for loopback hosts (local dev/testing),
     // which cannot be intercepted on the network.
     const protocolAllowed =
-      url.protocol === "https:" ||
-      (url.protocol === "http:" && isLoopbackHostname(url.hostname));
+      url.protocol === "https:" || (url.protocol === "http:" && isLoopbackHostname(url.hostname));
     if (
       !protocolAllowed ||
       url.username.length > 0 ||

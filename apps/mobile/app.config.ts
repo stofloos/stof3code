@@ -70,9 +70,7 @@ const config: ExpoConfig = {
   updates: {
     // Set EAS_PROJECT_ID (your own Expo project) to enable OTA updates.
     enabled: Boolean(repoEnv.EAS_PROJECT_ID),
-    ...(repoEnv.EAS_PROJECT_ID
-      ? { url: `https://u.expo.dev/${repoEnv.EAS_PROJECT_ID}` }
-      : {}),
+    ...(repoEnv.EAS_PROJECT_ID ? { url: `https://u.expo.dev/${repoEnv.EAS_PROJECT_ID}` } : {}),
     checkAutomatically: "ON_LOAD",
     fallbackToCacheTimeout: 0,
   },

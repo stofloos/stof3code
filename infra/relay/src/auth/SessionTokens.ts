@@ -50,22 +50,22 @@ const make = Effect.gen(function* () {
   const config = yield* RelayConfiguration.RelayConfiguration;
   const issuer = normalizeRelayIssuer(config.relayIssuer);
 
-  const issueSession: SessionTokens["Service"]["issueSession"] = Effect.fn(
-    "relay.session.issue",
-  )(function* (input) {
-    return yield* signRelayJwt({
-      privateKey: Redacted.value(config.authSessionPrivateKey),
-      typ: SESSION_TYP,
-      payload: {
-        iss: issuer,
-        aud: issuer,
-        sub: input.userId,
-        email: input.email,
-        iat: input.issuedAtEpochSeconds,
-        exp: input.expiresAtEpochSeconds,
-      },
-    });
-  });
+  const issueSession: SessionTokens["Service"]["issueSession"] = Effect.fn("relay.session.issue")(
+    function* (input) {
+      return yield* signRelayJwt({
+        privateKey: Redacted.value(config.authSessionPrivateKey),
+        typ: SESSION_TYP,
+        payload: {
+          iss: issuer,
+          aud: issuer,
+          sub: input.userId,
+          email: input.email,
+          iat: input.issuedAtEpochSeconds,
+          exp: input.expiresAtEpochSeconds,
+        },
+      });
+    },
+  );
 
   const verifySession: SessionTokens["Service"]["verifySession"] = Effect.fn(
     "relay.session.verify",

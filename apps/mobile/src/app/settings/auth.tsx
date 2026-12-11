@@ -39,8 +39,7 @@ function RelayProfileView() {
   );
 }
 
-const FIELD_CLASSNAME =
-  "rounded-lg border border-border bg-background px-3 py-3 text-foreground";
+const FIELD_CLASSNAME = "rounded-lg border border-border bg-background px-3 py-3 text-foreground";
 
 function RelayAuthForm() {
   const { login, register } = useRelayAuth();
@@ -139,9 +138,7 @@ function RelayAuthForm() {
         disabled={submitting}
       >
         <Text className="text-center text-xs text-muted-foreground">
-          {mode === "sign-in"
-            ? "Need an account? Create one"
-            : "Already have an account? Sign in"}
+          {mode === "sign-in" ? "Need an account? Create one" : "Already have an account? Sign in"}
         </Text>
       </Pressable>
     </ScrollView>
