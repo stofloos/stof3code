@@ -244,11 +244,11 @@ it.layer(NodeServices.layer)("bin cli parsing", (it) => {
       const { secretsDir } = yield* ServerConfig.deriveServerPaths(baseDir, undefined);
       NodeFS.mkdirSync(secretsDir, { recursive: true });
       NodeFS.writeFileSync(
-        NodePath.join(secretsDir, "cloud-cli-oauth-token.bin"),
+        NodePath.join(secretsDir, "cloud-cli-session-token.bin"),
         // @effect-diagnostics-next-line preferSchemaOverJson:off - Test fixture matches the persisted CLI token representation.
         JSON.stringify({
           accessToken: "access-token",
-          refreshToken: "refresh-token",
+          refreshToken: "",
           expiresAtEpochMs: Number.MAX_SAFE_INTEGER,
         }),
       );
@@ -290,7 +290,7 @@ it.layer(NodeServices.layer)("bin cli parsing", (it) => {
         NodePath.join(NodeOS.tmpdir(), "t3-cli-cloud-logout-test-"),
       );
       const { secretsDir } = yield* ServerConfig.deriveServerPaths(baseDir, undefined);
-      const tokenPath = NodePath.join(secretsDir, "cloud-cli-oauth-token.bin");
+      const tokenPath = NodePath.join(secretsDir, "cloud-cli-session-token.bin");
       NodeFS.mkdirSync(secretsDir, { recursive: true });
       NodeFS.writeFileSync(tokenPath, "invalid persisted token");
 

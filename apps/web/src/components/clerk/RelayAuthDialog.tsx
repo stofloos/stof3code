@@ -70,7 +70,9 @@ export function RelayAuthDialog({
       <DialogPopup className="max-w-sm">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle>{mode === "sign-in" ? "Sign in to Stofloos" : "Create an account"}</DialogTitle>
+            <DialogTitle>
+              {mode === "sign-in" ? "Sign in to Stofloos" : "Create an account"}
+            </DialogTitle>
             <DialogDescription>
               {mode === "sign-in"
                 ? "Connect this client to your Stofloos relay."

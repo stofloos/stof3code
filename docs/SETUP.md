@@ -81,16 +81,19 @@ HTTPS for `RELAY_PUBLIC_ORIGIN`. CI builds & pushes the image to GHCR
 App id `nl.stofloos`, product name **Stofloos**.
 
 **Dev (hot-reload):**
+
 ```sh
 pnpm dev:desktop            # builds bundles + launches Electron (downloads Electron on first run)
 ```
 
 **Release build** (see [`BUILD.md`](../BUILD.md) for signing):
+
 ```sh
 pnpm dist:desktop:dmg:arm64   # macOS arm64 → dist/Stofloos-<version>-arm64.dmg   (run on Apple Silicon)
 pnpm dist:desktop:win:x64     # Windows x64 → dist/Stofloos-<version>-x64.exe      (run on Windows)
 pnpm dist:desktop:linux       # Linux x64 AppImage
 ```
+
 Windows cannot be cross-built from macOS/Linux (no `wine` fallback) — build it on Windows or CI.
 
 ---
@@ -101,15 +104,18 @@ Windows cannot be cross-built from macOS/Linux (no `wine` fallback) — build it
 account for signed builds). Bundle id `nl.stofloos`.
 
 **Simulator (dev):**
+
 ```sh
 pnpm --filter @t3tools/mobile ios:prod     # expo prebuild + build & run on the simulator
 ```
 
 **Release / distribution:**
+
 ```sh
 pnpm --filter @t3tools/mobile prebuild:ios      # generates apps/mobile/ios/
 open apps/mobile/ios/Stofloos.xcworkspace       # Xcode → Product → Archive → Distribute
 ```
+
 Set your Team in Xcode (Signing & Capabilities) for device/store builds.
 
 ---
@@ -120,15 +126,18 @@ Set your Team in Xcode (Signing & Capabilities) for device/store builds.
 platform-tools (`ANDROID_HOME` set), an emulator or device. Package `nl.stofloos`.
 
 **Emulator (dev):**
+
 ```sh
 pnpm --filter @t3tools/mobile android:prod   # expo prebuild + build & run on the emulator/device
 ```
 
 **Release artifacts:**
+
 ```sh
 pnpm --filter @t3tools/mobile build:android       # APK → apps/mobile/android/app/build/outputs/apk/release/
 pnpm --filter @t3tools/mobile build:android:aab   # AAB → .../bundle/release/  (Play Store)
 ```
+
 Configure a release keystore in `apps/mobile/android/gradle.properties` for signed builds.
 
 ---

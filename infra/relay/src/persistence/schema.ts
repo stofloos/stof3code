@@ -1,6 +1,4 @@
-import type {
-  RelayAgentActivityState,
-} from "@t3tools/contracts/relay";
+import type { RelayAgentActivityState } from "@t3tools/contracts/relay";
 import {
   index,
   integer,
